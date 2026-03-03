@@ -3,8 +3,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from plc_client import PLCClient, PLCConfig
+from plc_client import PLCClient, PLCConfig, _parse_address
 from app import app, plc_client
+
+
+def test_parse_address_holding():
+    assert _parse_address("40001") == ("holding", 0)
+    assert _parse_address("40002") == ("holding", 1)
+
+
+def test_parse_address_coil():
+    assert _parse_address("0") == ("coil", 0)
+    assert _parse_address("1") == ("coil", 1)
 
 
 def test_health_ok():
